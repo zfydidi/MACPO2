@@ -1,10 +1,10 @@
 # Citation Quality Audit
 
-- Output directory: `paper_rewriting_output`
+- Output directory: `/Users/zhangyingjie/Project/MACPO2/RL_MACPO_IEEE_English_with_images/paper_rewriting_output`
 - Scene: journal
 - Target citation count: 20
-- Entries analyzed: 60
-- Verified: 60 | Mismatched: 0 | Dead: 0
+- Entries analyzed: 30
+- Verified: 30 | Mismatched: 0 | Dead: 0
 - Overall quality score: 94/100
 - Status: PASS
 
@@ -44,42 +44,14 @@
 | C028 | 10.14736/kyb-2025-6-0762 | sota | yes | 100% | yes | 95 | verified |
 | C029 | 10.3390/math14071152 | sota | yes | 100% | yes | 100 | verified |
 | C030 | 10.3934/mbe.2023916 | sota | yes | 100% | yes | 85 | verified |
-| C031 | 10.1016/j.swevo.2024.101838 | survey | yes | 100% | yes | 95 | verified |
-| C032 | 10.1145/3707465 | sota | yes | 100% | yes | 95 | verified |
-| C033 | 10.1016/j.swevo.2025.102071 | sota | yes | 100% | yes | 95 | verified |
-| C034 | 10.1109/tevc.2025.3525713 | sota | yes | 100% | yes | 95 | verified |
-| C035 | 10.1016/j.swevo.2025.101895 | benchmark | yes | 100% | yes | 95 | verified |
-| C036 | 10.1109/tevc.2024.3352450 | sota | yes | 100% | yes | 95 | verified |
-| C037 | 10.1016/j.swevo.2025.102136 | sota | yes | 100% | yes | 95 | verified |
-| C038 | 10.1016/j.swevo.2025.101946 | application | yes | 100% | yes | 95 | verified |
-| C039 | 10.1016/j.swevo.2026.102425 | critique | yes | 100% | yes | 100 | verified |
-| C040 | 10.1016/j.swevo.2026.102288 | survey | yes | 100% | yes | 100 | verified |
-| C041 | 10.1109/tai.2026.3664343 | sota | yes | 100% | yes | 100 | verified |
-| C042 | 10.1109/lcsys.2023.3270347 | sota | yes | 100% | yes | 85 | verified |
-| C043 | 10.1145/3673908 | sota | yes | 100% | yes | 95 | verified |
-| C044 | 10.1109/tevc.2022.3179256 | sota | yes | 95% | yes | 85 | verified |
-| C045 | 10.1109/tevc.2024.3452420 | sota | yes | 100% | yes | 95 | verified |
-| C046 | 10.1109/tpds.2024.3437688 | sota | yes | 100% | yes | 95 | verified |
-| C047 | 10.1145/3632962 | sota | yes | 100% | yes | 95 | verified |
-| C048 | 10.1016/j.asoc.2024.112232 | sota | yes | 100% | yes | 95 | verified |
-| C049 | 10.1162/evco_a_00357 | sota | yes | 100% | yes | 95 | verified |
-| C050 | 10.1109/tevc.2022.3170793 | sota | yes | 100% | yes | 85 | verified |
-| C051 | 10.1109/tevc.2024.3462758 | sota | yes | 100% | yes | 95 | verified |
-| C052 | 10.1016/j.knosys.2024.112124 | sota | yes | 100% | yes | 95 | verified |
-| C053 | 10.1007/s10458-023-09633-6 | survey | yes | 100% | yes | 95 | verified |
-| C054 | 10.1371/journal.pone.0327396 | sota | yes | 100% | yes | 95 | verified |
-| C055 | 10.1016/j.neucom.2024.129068 | sota | yes | 100% | yes | 95 | verified |
-| C056 | 10.1007/s10458-025-09721-9 | sota | yes | 100% | yes | 95 | verified |
-| C057 | 10.1007/s10458-023-09617-6 | sota | yes | 100% | yes | 85 | verified |
-| C058 | 10.1007/s10458-024-09665-6 | sota | yes | 100% | yes | 95 | verified |
-| C059 | 10.1007/s10458-023-09621-w | sota | yes | 100% | yes | 85 | verified |
-| C060 | 10.1109/lra.2025.3597900 | sota | yes | 100% | yes | 95 | verified |
 
 ## Citation Diversity Gaps
 
-**Missing foundational method or theory papers.** Only 0 of 60 entries (0%). Cite the 2-3 methods your work builds on. Explain inheritance clearly. Consider adding 1-3 foundational method or theory paper references.
+**Missing foundational method or theory papers.** Only 0 of 30 entries (0%). Cite the 2-3 methods your work builds on. Explain inheritance clearly. Consider adding 1-3 foundational method or theory paper references.
 
-**Missing dataset, benchmark, or evaluation protocol papers.** Only 1 of 60 entries (2%). Cite the datasets you evaluate on. Report dataset statistics. Consider adding 1-3 dataset, benchmark, or evaluation protocol paper references.
+**Missing dataset, benchmark, or evaluation protocol papers.** Only 0 of 30 entries (0%). Cite the datasets you evaluate on. Report dataset statistics. Consider adding 1-3 dataset, benchmark, or evaluation protocol paper references.
+
+**Missing survey, review, or meta-analysiss.** Only 0 of 30 entries (0%). Cite 1-2 recent surveys to position your work in the broader landscape. Consider adding 1-3 survey, review, or meta-analysis references.
 
 
 ## Scene-Specific Citation Strategy

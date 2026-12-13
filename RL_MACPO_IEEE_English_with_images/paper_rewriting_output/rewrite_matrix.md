@@ -8,10 +8,9 @@
 | Conclusion | Condense + mirror contributions | R7 | Applied |
 | MASOIE duplicate subsection | Delete duplicate | R6 | Applied (prior pass) |
 | fig:gated_universality caption | Scope fix | R5 | Applied (prior pass) |
+| Related Work physical-applications paragraph | Substantive overlap cut | R5 | Applied — paragraph cites application papers as budget evidence and points to the method section instead of retelling the introduction |
 
-## Not yet rewritten (next PaperSpine passes)
+## Deferred, not part of this pass
 
-- Related Work tightening vs intro overlap
-- Page compression for IEEE page limit (26 → target ~8–10 main)
-- Full research/citation bank stages
-- `final_paper/main.tex` symlink/copy workflow
+- Page compression for a short conference limit (current manuscript is a long journal draft with three evidence appendices)
+- Byte-level bandwidth measurements and MAES-CCSA matched runs (evidence absent; do not invent)

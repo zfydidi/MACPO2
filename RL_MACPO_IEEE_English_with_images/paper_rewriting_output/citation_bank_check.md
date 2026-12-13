@@ -1,6 +1,6 @@
 # Citation Bank Check
 
-- Path: `paper_rewriting_output/citation_support_bank.md`
+- Path: `/Users/zhangyingjie/Project/MACPO2/RL_MACPO_IEEE_English_with_images/paper_rewriting_output/citation_support_bank.md`
 - Status: PASS
 - Target citation count: 20
 - Required candidate rows: 60

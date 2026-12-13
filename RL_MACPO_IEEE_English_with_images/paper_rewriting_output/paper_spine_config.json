@@ -21,5 +21,6 @@
   "translation_package": "none",
   "humanize_tier": "medium",
   "detection_platform": "general",
-  "ui_language": "zh"
+  "ui_language": "zh",
+  "max_sections": 9
 }

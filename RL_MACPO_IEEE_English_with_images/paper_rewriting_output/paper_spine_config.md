@@ -18,3 +18,4 @@
 - **humanize_tier**: medium
 - **detection_platform**: general
 - **ui_language**: zh
+- **max_sections**: 9 (six body sections plus three evidence appendices; not a license to add new sections)
