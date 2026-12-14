@@ -8,6 +8,8 @@
 
 ## Summary
 
+The PASS findings below describe artifact and text-pattern checks. They are not a scientific verdict that every theoretical statement applies to the implemented solver. The reviewer audit records the remaining theory-to-implementation risks.
+
 | Dimension | Status | Findings |
 |---|---|---|
 | Artifact Chain | CLEAN | 1 |

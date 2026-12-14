@@ -1,8 +1,8 @@
 # Word Guard Report
 
-- Path: `/Users/zhangyingjie/Project/MACPO2/RL_MACPO_IEEE_English_with_images/paper_rewriting_output/final_paper/paper.docx`
+- Path: `paper.docx`
 - Status: PASS
-- Text length: 82705
+- Text length: 81952
 - Paragraph count: 599
 
 ## Title Check

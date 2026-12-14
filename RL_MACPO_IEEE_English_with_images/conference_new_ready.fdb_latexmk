@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1797183515.06921 "conference_new_ready.tex" "conference_new_ready.pdf" "conference_new_ready" 1797183516.00368 0
+["pdflatex"] 1797230882.72494 "conference_new_ready.tex" "conference_new_ready.pdf" "conference_new_ready" 1797230883.67861 0
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/local/texlive/2025/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/times/ptmb7t.tfm" 1136768653 2172 fd0c924230362ff848a33632ed45dc23 ""
@@ -218,8 +218,8 @@
   "/usr/local/texlive/2025/texmf-var/web2c/pdftex/pdflatex.fmt" 1766052087 3345744 8adf899fcafa05f0ecdc5f357ef29050 ""
   "/usr/local/texlive/2025/texmf.cnf" 1741450484 577 418a7058ec8e006d8704f60ecd22c938 ""
   "IEEEtran.cls" 1773770546 281957 5b2e4fa15b0f7eabb840ebf67df4c0f7 ""
-  "conference_new_ready.aux" 1797183515.89376 63962 79e956ecf6d7f34dbd0d9bfa82063bf4 "pdflatex"
-  "conference_new_ready.tex" 1797183509.95949 116727 bafabab847bf9e113161089009f06319 ""
+  "conference_new_ready.aux" 1797230883.56196 63800 241ea55750d97598563f9022b6abde06 "pdflatex"
+  "conference_new_ready.tex" 1797230821.78741 114207 f886a8e47c7751025de391f21b8832a9 ""
   "conference_new_ready_deferred_floats.tex" 1787968197.19996 3749 60a0cb60cdb73d6d1892abddf5fab5c0 ""
   "conference_new_ready_supplement_scenarios.tex" 1783631674.12984 13300 fc61a914c04aa14b50b4ce7c8d1eaa4d ""
   "media/F1_F6_panel.pdf" 1783331692.69918 54553 c29d9d3eae7e81c33015ebbe55966381 ""

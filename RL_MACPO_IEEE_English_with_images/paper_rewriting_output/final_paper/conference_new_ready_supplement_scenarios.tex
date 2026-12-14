@@ -179,7 +179,7 @@ R7 & 8--10 & 2 & 28 & 56 \\
 \end{table}
 
 \section{Paired Evaluation Protocol and Parameters}\label{app:scenario_experiments}
-All six pilots follow the MACPO outer loop in Section~\ref{sec:experiments}: LLSO local search, gated or always-on negotiation on shared variables, stop at rank-synchronized evaluation cap. Both methods share matched random seeds, swarm size 100, and penalty weight $w=|f|/512$. Proposed uses the complete configuration with fail-safe period $K{=}2$ on IEEE cases.
+All six pilots follow the MACPO outer loop in Section~\ref{sec:experiments}: LLSO local search, gated or always-on negotiation on shared variables, stop at rank-synchronized evaluation cap. Both methods share matched random seeds, swarm size 100, and penalty weight $w=|f|/512$. Proposed uses the F1--F18 gate. On IEEE~30/57 the power-grid driver additionally forces negotiation when the outer index is a multiple of 2; on IEEE~118 the period is 3. This periodic override is not the benchmark fail-safe count $K{=}10$, and these logs do not support a silence-length claim.
 
 Improvement metric:
 \begin{equation}
@@ -206,7 +206,7 @@ where $\Delta>0$ favors Proposed (lower terminal $F$; more negative is better in
 \label{alg:ieee_paired}
 \begin{algorithmic}[1]
 \For{run $k=1$ to $25$}
-  \State draw paired seed $s$; set fail-safe $K{=}2$
+  \State draw paired seed $s$; add the IEEE periodic override (period 2 or 3)
   \State run always-on MACPO with $n_{\mathrm{reg}}$ MPI processes until evaluation cap
   \State run complete Proposed configuration with the same seed and cap
   \State record $F$, $\bar p_{\mathrm{comm}}$; compute per-run $\Delta_k$; flag success
