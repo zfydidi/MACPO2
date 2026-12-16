@@ -27,7 +27,8 @@ supplementary/
 | Paired seeds | `MACPO_PAIR_SEED = run_id` (1…25); see `seeds/paired_seed_protocol.md` |
 | Optimizer (primary) | LLSO |
 | Runs (main tables) | 25 paired independent runs |
-| Fail-safe $K$ | 10 (F1–F18 headline); $K=2$ (IEEE 30/57/118 pilots) |
+| Fail-safe count $K$ | 10 on F1–F18 (benchmark binary) |
+| IEEE periodic override | every 2 outer loops (IEEE 30/57); every 3 (IEEE 118); not the fail-safe $K$ |
 
 ## Regenerating paper tables
 

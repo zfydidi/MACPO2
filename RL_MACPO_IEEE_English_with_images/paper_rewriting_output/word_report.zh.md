@@ -2,8 +2,8 @@
 
 - Path: `paper_rewriting_output/final_paper/paper.zh.docx`
 - Status: PASS
-- Text length: 20977
-- Paragraph count: 465
+- Text length: 21339
+- Paragraph count: 467
 
 ## Title Check
 
