@@ -205,7 +205,67 @@ where $g_{\mathrm{global}}^t=1$ if any agent requests communication at loop $t$.
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=\columnwidth]{media/fig1.png}
+\begin{tikzpicture}[
+  every node/.style={anchor=center},
+  font=\scriptsize,
+  line/.style={-Latex, line width=0.7pt, draw=black},
+  stem/.style={draw=black, line width=0.7pt},
+  proc/.style={rectangle, draw=black, fill=white, line width=0.6pt,
+               rounded corners=1pt, align=center, inner sep=3pt, font=\scriptsize},
+  term/.style={rectangle, draw=black, fill=white, line width=0.6pt,
+               rounded corners=8pt, align=center, inner sep=3pt, font=\scriptsize},
+  dec/.style={diamond, draw=black, fill=white, line width=0.6pt,
+              align=center, inner sep=1pt, aspect=2.05, font=\scriptsize},
+  lab/.style={font=\scriptsize, inner sep=1pt, fill=white}
+]
+\node[term] (start) at (0,0) {Outer loop: time step $t$, agent $i$};
+\node[proc] (ci) at (0,-0.85) {Compute conflict index $\mathrm{CI}_i^t$};
+\node[proc] (mu) at (0,-1.70) {Update $\hat{\mu}_{\mathrm{CI},i}^{t}$};
+\node[dec] (d1) at (0,-2.95) {$t-t_{\mathrm{last},i}\ge\Delta_{\min}$?};
+\node[dec] (d2) at (0,-4.85) {Agent $i$'s silent count reached $K$?};
+\node[dec] (d3) at (0,-6.65) {$\mathrm{CI}_i^t>\lambda\hat{\mu}_{\mathrm{CI},i}^{t}$?};
+\node[dec] (d4) at (0,-8.35) {$u_i^t<p_{\mathrm{phase}}^t$?};
+
+\node[proc, anchor=south] (open) at (-2.25,-10.72) {Open local gate\\$g_i^t=1$};
+\node[proc, anchor=south] (skip) at (2.35,-10.72) {Skip local request\\$g_i^t=0$};
+
+\node[proc, minimum width=6.55cm] (sync) at (0.05,-11.85)
+  {Global synchronization\\$g_{\mathrm{global}}^t=\max_i g_i^t$};
+\node[dec] (d5) at (0.05,-13.25) {$g_{\mathrm{global}}^t=1$?};
+\node[term] (neg) at (-1.85,-14.55) {Enter negotiation};
+\node[term] (endn) at (1.95,-14.55) {Skip negotiation\\Refresh consensus reference};
+
+\draw[line] (start) -- (ci);
+\draw[line] (ci) -- (mu);
+\draw[line] (mu) -- (d1);
+\draw[line] (d1) -- node[lab, right] {Yes} (d2);
+\draw[line] (d2) -- node[lab, right] {No} (d3);
+\draw[line] (d3) -- node[lab, right] {Yes} (d4);
+
+% Fail-safe opens the local gate and still joins synchronization.
+\coordinate (lrail) at ([xshift=-11pt]open.west);
+\draw[line] (d2.west) -- node[lab, above] {Yes} (d2.west -| lrail)
+            -- (open.west -| lrail) -- (open.west);
+\draw[stem] (d4.south) -- ++(0,-0.22) coordinate (y4);
+\draw[line] (y4) -| node[lab, above, pos=0.16] {Yes} (open.north);
+
+% Closed gates set g_i^t=0, then join global synchronization.
+\coordinate (rrail) at ([xshift=11pt]skip.east);
+\draw[line] (d1.east) -- node[lab, above] {No} (d1.east -| rrail);
+\draw[line] (d3.east) -- node[lab, above] {No} (d3.east -| rrail);
+\draw[line] (d4.east) -- node[lab, above] {No} (d4.east -| rrail);
+\coordinate (rdrop) at ([yshift=8pt]skip.north -| rrail);
+\draw[stem] (d1.east -| rrail) -- (rdrop);
+\draw[line] (rdrop) -| (skip.north);
+
+\draw[line] (open.south) -- (open.south |- sync.north);
+\draw[line] (skip.south) -- (skip.south |- sync.north);
+\draw[line] (sync) -- (d5);
+\draw[stem] (d5.west) -- ++(-0.2,0) coordinate (gL);
+\draw[line] (gL) -| node[lab, above, pos=0.25] {Yes} (neg.north);
+\draw[stem] (d5.east) -- ++(0.2,0) coordinate (gR);
+\draw[line] (gR) -| node[lab, above, pos=0.25] {No} (endn.north);
+\end{tikzpicture}
 \caption{Conflict-gated communication policy per agent $i$ (Eq.~\eqref{eq:local_gate}). Global decision uses $g_{\mathrm{global}}^t=\max_i g_i^t$.}
 \label{fig:gate_policy}
 \end{figure}
