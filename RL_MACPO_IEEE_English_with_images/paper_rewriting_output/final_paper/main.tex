@@ -206,65 +206,73 @@ where $g_{\mathrm{global}}^t=1$ if any agent requests communication at loop $t$.
 \begin{figure}[!t]
 \centering
 \begin{tikzpicture}[
-  every node/.style={anchor=center},
-  font=\scriptsize,
-  line/.style={-Latex, line width=0.7pt, draw=black},
-  stem/.style={draw=black, line width=0.7pt},
-  proc/.style={rectangle, draw=black, fill=white, line width=0.6pt,
-               rounded corners=1pt, align=center, inner sep=3pt, font=\scriptsize},
-  term/.style={rectangle, draw=black, fill=white, line width=0.6pt,
-               rounded corners=8pt, align=center, inner sep=3pt, font=\scriptsize},
-  dec/.style={diamond, draw=black, fill=white, line width=0.6pt,
-              align=center, inner sep=1pt, aspect=2.05, font=\scriptsize},
-  lab/.style={font=\scriptsize, inner sep=1pt, fill=white}
+  font=\footnotesize,
+  line/.style={-Latex, line width=0.55pt, shorten >=1.2pt},
+  stem/.style={line width=0.55pt},
+  box/.style={rectangle, draw, line width=0.45pt, rounded corners=1pt,
+              align=center, inner xsep=3.5pt, inner ysep=2.6pt, fill=white},
+  pill/.style={rectangle, draw, line width=0.45pt, rounded corners=7pt,
+               align=center, inner xsep=3.5pt, inner ysep=2.2pt, fill=white},
+  dia/.style={diamond, draw, line width=0.45pt, align=center,
+              inner sep=0.6pt, aspect=1.55, fill=white},
+  tag/.style={font=\footnotesize, inner sep=0.5pt, fill=white}
 ]
-\node[term] (start) at (0,0) {Outer loop: time step $t$, agent $i$};
-\node[proc] (ci) at (0,-0.85) {Compute conflict index $\mathrm{CI}_i^t$};
-\node[proc] (mu) at (0,-1.70) {Update $\hat{\mu}_{\mathrm{CI},i}^{t}$};
-\node[dec] (d1) at (0,-2.95) {$t-t_{\mathrm{last},i}\ge\Delta_{\min}$?};
-\node[dec] (d2) at (0,-4.85) {Agent $i$'s silent count reached $K$?};
-\node[dec] (d3) at (0,-6.65) {$\mathrm{CI}_i^t>\lambda\hat{\mu}_{\mathrm{CI},i}^{t}$?};
-\node[dec] (d4) at (0,-8.35) {$u_i^t<p_{\mathrm{phase}}^t$?};
-
-\node[proc, anchor=south] (open) at (-2.25,-10.72) {Open local gate\\$g_i^t=1$};
-\node[proc, anchor=south] (skip) at (2.35,-10.72) {Skip local request\\$g_i^t=0$};
-
-\node[proc, minimum width=6.55cm] (sync) at (0.05,-11.85)
+\node[pill] (start) {Outer loop: time step $t$, agent $i$};
+\node[box, below=5pt of start] (ci) {Compute conflict index $\mathrm{CI}_i^t$};
+\node[box, below=5pt of ci] (mu) {Update $\hat{\mu}_{\mathrm{CI},i}{}^{t}$};
+\node[dia, below=7pt of mu] (d1) {$t-t_{\mathrm{last},i}\ge\Delta_{\min}$?};
+\node[dia, below=9pt of d1] (d2) {Agent $i$'s silent count\\reached $K$?};
+\node[dia, below=9pt of d2] (d3) {$\mathrm{CI}_i^t>\lambda\hat{\mu}_{\mathrm{CI},i}{}^{t}$?};
+\node[dia, below=7pt of d3] (d4) {$u_i^t<p_{\mathrm{phase}}^t$?};
+\node[box, anchor=north, below=14pt of d4, xshift=-1.65cm] (open)
+  {Open local gate\\$g_i^t=1$};
+\node[box, anchor=north, below=14pt of d4, xshift=1.65cm] (skip)
+  {Skip local request\\$g_i^t=0$};
+\path let \p1=(open.south west), \p2=(skip.south east) in
+  node[box, anchor=north, minimum width={\x2-\x1}] (sync)
+  at ({(\x1+\x2)/2},{\y1-7pt})
   {Global synchronization\\$g_{\mathrm{global}}^t=\max_i g_i^t$};
-\node[dec] (d5) at (0.05,-13.25) {$g_{\mathrm{global}}^t=1$?};
-\node[term] (neg) at (-1.85,-14.55) {Enter negotiation};
-\node[term] (endn) at (1.95,-14.55) {Skip negotiation\\Refresh consensus reference};
+\node[dia, below=6pt of sync] (d5) {$g_{\mathrm{global}}^t=1$?};
+\node[pill, anchor=north] (neg) at ([xshift=-1.55cm,yshift=-9pt]d5.south)
+  {Enter negotiation};
+\node[pill, anchor=north] (endn) at ([xshift=1.55cm,yshift=-9pt]d5.south)
+  {Skip negotiation\\Refresh consensus reference};
+\path let \p1=(d1.east), \p2=(d2.east), \p3=(d3.east), \p4=(d4.east), \p5=(skip.east)
+  in coordinate (rrail) at ({max(\x1,\x2,\x3,\x4,\x5)+9pt},0);
+\path let \p1=(d2.west), \p2=(open.west)
+  in coordinate (lrail) at ({min(\x1,\x2)-9pt},0);
 
 \draw[line] (start) -- (ci);
 \draw[line] (ci) -- (mu);
 \draw[line] (mu) -- (d1);
-\draw[line] (d1) -- node[lab, right] {Yes} (d2);
-\draw[line] (d2) -- node[lab, right] {No} (d3);
-\draw[line] (d3) -- node[lab, right] {Yes} (d4);
+\draw[line] (d1) -- node[tag, pos=0.45, right] {Yes} (d2);
+\draw[line] (d2) -- node[tag, pos=0.45, right] {No} (d3);
+\draw[line] (d3) -- node[tag, pos=0.45, right] {Yes} (d4);
 
-% Fail-safe opens the local gate and still joins synchronization.
-\coordinate (lrail) at ([xshift=-11pt]open.west);
-\draw[line] (d2.west) -- node[lab, above] {Yes} (d2.west -| lrail)
-            -- (open.west -| lrail) -- (open.west);
+\draw[stem] (d2.west) -- node[tag, pos=0.42, above] {Yes} (d2.west -| lrail);
+\draw[stem] (d2.west -| lrail) -- (open.west -| lrail);
+\draw[line] (open.west -| lrail) -- (open.west);
 \draw[stem] (d4.south) -- ++(0,-0.22) coordinate (y4);
-\draw[line] (y4) -| node[lab, above, pos=0.16] {Yes} (open.north);
+\draw[stem] (y4) -- node[tag, pos=0.42, above] {Yes} (y4 -| open.north);
+\draw[line] (y4 -| open.north) -- (open.north);
 
-% Closed gates set g_i^t=0, then join global synchronization.
-\coordinate (rrail) at ([xshift=11pt]skip.east);
-\draw[line] (d1.east) -- node[lab, above] {No} (d1.east -| rrail);
-\draw[line] (d3.east) -- node[lab, above] {No} (d3.east -| rrail);
-\draw[line] (d4.east) -- node[lab, above] {No} (d4.east -| rrail);
+\draw[stem] (d1.east) -- node[tag, pos=0.55, above] {No} (d1.east -| rrail);
+\draw[stem] (d3.east) -- node[tag, pos=0.55, above] {No} (d3.east -| rrail);
+\draw[stem] (d4.east) -- node[tag, pos=0.55, above] {No} (d4.east -| rrail);
 \coordinate (rdrop) at ([yshift=8pt]skip.north -| rrail);
 \draw[stem] (d1.east -| rrail) -- (rdrop);
-\draw[line] (rdrop) -| (skip.north);
+\draw[stem] (rdrop) -- (rdrop -| skip.north);
+\draw[line] (rdrop -| skip.north) -- (skip.north);
 
 \draw[line] (open.south) -- (open.south |- sync.north);
 \draw[line] (skip.south) -- (skip.south |- sync.north);
 \draw[line] (sync) -- (d5);
-\draw[stem] (d5.west) -- ++(-0.2,0) coordinate (gL);
-\draw[line] (gL) -| node[lab, above, pos=0.25] {Yes} (neg.north);
-\draw[stem] (d5.east) -- ++(0.2,0) coordinate (gR);
-\draw[line] (gR) -| node[lab, above, pos=0.25] {No} (endn.north);
+\draw[stem] (d5.west) -- ++(-0.16,0) coordinate (gL);
+\draw[stem] (gL) -- node[tag, pos=0.5, above] {Yes} (gL -| neg.north);
+\draw[line] (gL -| neg.north) -- (neg.north);
+\draw[stem] (d5.east) -- ++(0.16,0) coordinate (gR);
+\draw[stem] (gR) -- node[tag, pos=0.5, above] {No} (gR -| endn.north);
+\draw[line] (gR -| endn.north) -- (endn.north);
 \end{tikzpicture}
 \caption{Conflict-gated communication policy per agent $i$ (Eq.~\eqref{eq:local_gate}). Global decision uses $g_{\mathrm{global}}^t=\max_i g_i^t$.}
 \label{fig:gate_policy}
@@ -316,17 +324,17 @@ Equation~\eqref{eq:skip_bound} bounds only the gate-level proxy $\widetilde P_i$
 Proposition~\ref{prop:skip} bounds only the change in its gate-level proxy penalty. Summing that change over a silent stretch of length at most \(K-1\) under the \emph{hypothetical} shared timer of Proposition~\ref{prop:failsafe} still needs the EMA-growth hypothesis in Corollary~\ref{cor:skip_cumulative}, which is not implied by Proposition~\ref{prop:failsafe}. That \(K-1\) length is not a property of the benchmark gate.
 
 \begin{corollary}[Cumulative proxy-penalty change over a silent stretch]\label{cor:skip_cumulative}
-Consider a hypothetical silent stretch $s=t_{\mathrm{last}},\dots,t_{\mathrm{last}}+\tau-1$ of length $\tau\le K-1$ under the shared timer of Proposition~\ref{prop:failsafe}, during which $\alpha_i$ is fixed. The logged runs do not enforce this length. Suppose the relative-threshold rule holds at every skipped loop, so Eq.~\eqref{eq:skip_bound_gate} gives $\widetilde P_i^s-\widetilde P_i(\mathcal{N}\mathbf{x}^s)\le\alpha_i L|\mathcal{D}_i|\lambda\hat{\mu}_{\mathrm{CI},i}^s$, and assume $\hat{\mu}_{\mathrm{CI},i}^s\le\hat{\mu}_{\mathrm{CI},i}^{t_{\mathrm{last}}}+(s-t_{\mathrm{last}})\varepsilon_{\max}$. The second display is not Proposition~\ref{prop:failsafe}: that proposition bounds $e_d$, and no derivation from $e_d$ through $\delta_d$ and $\mathrm{CI}_i^t$ to the EMA in Eq.~\eqref{eq:ci_ema}, including $\gamma$, is given. Under the skip rule and this extra EMA hypothesis,
+Let $t_{\mathrm{last}}$ be the last round that opened negotiation, and let $t_{\mathrm{silent}}=t_{\mathrm{last}}+1$ be the first silent round. Consider a hypothetical silent stretch $s=t_{\mathrm{silent}},\dots,t_{\mathrm{silent}}+\tau-1$, equivalently $s=t_{\mathrm{last}}+1,\dots,t_{\mathrm{last}}+\tau$, of length $\tau\le K-1$ under the shared timer of Proposition~\ref{prop:failsafe}, during which $\alpha_i$ is fixed. The sum starts at $t_{\mathrm{silent}}$ and contains only skipped rounds. The logged runs do not enforce this length. Suppose the relative-threshold rule holds at every skipped loop, so Eq.~\eqref{eq:skip_bound_gate} gives $\widetilde P_i^s-\widetilde P_i(\mathcal{N}\mathbf{x}^s)\le\alpha_i L|\mathcal{D}_i|\lambda\hat{\mu}_{\mathrm{CI},i}^s$, and assume $\hat{\mu}_{\mathrm{CI},i}^s\le\hat{\mu}_{\mathrm{CI},i}^{t_{\mathrm{last}}}+(s-t_{\mathrm{last}})\varepsilon_{\max}$. On this index set, $s-t_{\mathrm{last}}$ runs through $1,\ldots,\tau$, so the first silent round is already one growth step beyond the post-communication baseline. The second display is not Proposition~\ref{prop:failsafe}: that proposition bounds $e_d$, and no derivation from $e_d$ through $\delta_d$ and $\mathrm{CI}_i^t$ to the EMA in Eq.~\eqref{eq:ci_ema}, including $\gamma$, is given. Under the skip rule and this extra EMA hypothesis,
 \begin{align}
-\sum_{s=t_{\mathrm{last}}}^{t_{\mathrm{last}}+\tau-1}\!\!\big[\widetilde P_i^s-\widetilde P_i(\mathcal{N}\mathbf{x}^s)\big]
+\sum_{s=t_{\mathrm{last}}+1}^{t_{\mathrm{last}}+\tau}\!\!\big[\widetilde P_i^s-\widetilde P_i(\mathcal{N}\mathbf{x}^s)\big]
 &\le \alpha_i L\,|\mathcal{D}_i|\,\lambda\sum_{s}\hat{\mu}_{\mathrm{CI},i}^s \nonumber\\
-&\hspace{-6.5em}\le\ \alpha_i L\,|\mathcal{D}_i|\,\lambda\Big[(K{-}1)\,\hat{\mu}_{\mathrm{CI},i}^{t_{\mathrm{last}}}+\tfrac{(K{-}1)(K{-}2)}{2}\varepsilon_{\max}\Big].
+&\hspace{-6.5em}\le\ \alpha_i L\,|\mathcal{D}_i|\,\lambda\Big[(K{-}1)\,\hat{\mu}_{\mathrm{CI},i}^{t_{\mathrm{last}}}+\tfrac{(K{-}1)K}{2}\varepsilon_{\max}\Big].
 \label{eq:skip_cumulative}
 \end{align}
 The sum covers one such hypothetical shared-timer silent stretch, not an entire run and not a stretch guaranteed by the benchmark gate.
 \end{corollary}
 \begin{proof}
-Sum the extra per-loop proxy-penalty inequality, then substitute the extra EMA hypothesis and $\sum_{j=0}^{\tau-1}j=\tau(\tau-1)/2$ with $\tau\le K-1$.
+Sum the extra per-loop proxy-penalty inequality over $s=t_{\mathrm{last}}+1,\ldots,t_{\mathrm{last}}+\tau$, then substitute the extra EMA hypothesis and $\sum_{j=1}^{\tau}j=\tau(\tau+1)/2$ with $\tau\le K-1$.
 \end{proof}
 \begin{remark}
 Equation~\eqref{eq:skip_cumulative} is an algebraic bound on the proxy penalty under those extra hypotheses. It is not a bound on $h_i$ or $F$, nor a consequence of Proposition~\ref{prop:skip} or Proposition~\ref{prop:failsafe} alone.

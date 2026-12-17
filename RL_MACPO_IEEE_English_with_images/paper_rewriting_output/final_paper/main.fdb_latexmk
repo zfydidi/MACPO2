@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1797444884.03327 "main.tex" "main.pdf" "main" 1797444884.89758 0
+["pdflatex"] 1797497902.61128 "main.tex" "main.pdf" "main" 1797497903.47944 0
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/local/texlive/2025/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/courier/pcrr7t.tfm" 1136768653 960 379cc0019370a9e0208a0a3f949f847a ""
@@ -224,8 +224,8 @@
   "/usr/local/texlive/2025/texmf.cnf" 1741450484 577 418a7058ec8e006d8704f60ecd22c938 ""
   "conference_new_ready_deferred_floats.tex" 1797182588.03285 3749 60a0cb60cdb73d6d1892abddf5fab5c0 ""
   "conference_new_ready_supplement_scenarios.tex" 1797237310.26122 13533 81d99e929ff9ffdb0a6b6072ba30c27f ""
-  "main.aux" 1797444884.78613 64203 3bbbdc8457a7b1ef2946b77743053143 "pdflatex"
-  "main.tex" 1797444538.21441 118938 2f138ab82cb3c7b86405a355e4e51fc4 ""
+  "main.aux" 1797497903.37013 64204 7bb8360ac31c29ccd0336c8123fe1c16 "pdflatex"
+  "main.tex" 1797497881.69717 119962 c92ff416af37ab14768693ec5d773093 ""
   "media/F1_F6_panel.pdf" 1783331692.69918 54553 c29d9d3eae7e81c33015ebbe55966381 ""
   "media/ci_bin_trigger_F1_F6.pdf" 1782898167.3001 16940 ea0053fcf93b9332fb3997dead5dc8db ""
   "media/comm_fitness_pareto_f125.pdf" 1782814901.82107 21052 7ba0814e9d889a2362df9e103b7f0d8a ""

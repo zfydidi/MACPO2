@@ -180,23 +180,23 @@ e_d^{t_{\mathrm{last}}+\tau} \le e_d^{t_{\mathrm{last}}} + (K-1)\,\varepsilon_{\
 
 命题~\ref{prop:skip} 只界定门控层代理惩罚的变化。若要在命题~\ref{prop:failsafe} 的\emph{假想}共享计时器规则下，将其累加到长度不超过 $K-1$ 的静默段，还需要推论~\ref{cor:skip_cumulative} 中的 EMA 增长假设；该假设并非命题~\ref{prop:failsafe} 的推论。该 $K-1$ 长度不是基准门控的性质。
 
-**推论（静默段内代理惩罚变化的累积界）。** 考虑命题~\ref{prop:failsafe} 共享计时器下、长度为 $\tau\le K-1$ 的假想静默段 $s=t_{\mathrm{last}},\ldots,t_{\mathrm{last}}+\tau-1$，并假设该段内 $\alpha_i$ 固定。已记录运行并不强制这一长度。假设每个被跳过轮次均满足相对阈值规则，因此式~\eqref{eq:skip_bound_gate} 给出 $\widetilde P_i^s-\widetilde P_i(\mathcal{N}\mathbf{x}^s)\le\alpha_i L|\mathcal{D}_i|\lambda\hat{\mu}_{\mathrm{CI},i}^s$；此外，假设
+**推论（静默段内代理惩罚变化的累积界）。** 令 $t_{\mathrm{last}}$ 表示最近一次打开协商的轮次，并令 $t_{\mathrm{silent}}=t_{\mathrm{last}}+1$ 表示第一个静默轮次。考虑命题~\ref{prop:failsafe} 共享计时器下、长度为 $\tau\le K-1$ 的假想静默段 $s=t_{\mathrm{silent}},\ldots,t_{\mathrm{silent}}+\tau-1$，也即 $s=t_{\mathrm{last}}+1,\ldots,t_{\mathrm{last}}+\tau$，并假设该段内 $\alpha_i$ 固定。求和从 $t_{\mathrm{silent}}$ 开始，只包含被跳过的轮次。已记录运行并不强制这一长度。假设每个被跳过轮次均满足相对阈值规则，因此式~\eqref{eq:skip_bound_gate} 给出 $\widetilde P_i^s-\widetilde P_i(\mathcal{N}\mathbf{x}^s)\le\alpha_i L|\mathcal{D}_i|\lambda\hat{\mu}_{\mathrm{CI},i}^s$；此外，假设
 
 $$\hat{\mu}_{\mathrm{CI},i}^s\le\hat{\mu}_{\mathrm{CI},i}^{t_{\mathrm{last}}}+(s-t_{\mathrm{last}})\varepsilon_{\max}.$$
 
-后一不等式不是命题~\ref{prop:failsafe} 的结论：该命题界定的是 $e_d$，而本文尚未推导从 $e_d$ 经由 $\delta_d$ 和 $\mathrm{CI}_i^t$ 到式~\eqref{eq:ci_ema} 中 EMA 的映射，也未推导平滑参数 $\gamma$ 的作用。在跳过规则和上述额外 EMA 假设下，
+在该指标集上，$s-t_{\mathrm{last}}$ 取 $1,\ldots,\tau$，因此第一个静默轮次相对通信后的基线已经增加了一个增长步。后一不等式不是命题~\ref{prop:failsafe} 的结论：该命题界定的是 $e_d$，而本文尚未推导从 $e_d$ 经由 $\delta_d$ 和 $\mathrm{CI}_i^t$ 到式~\eqref{eq:ci_ema} 中 EMA 的映射，也未推导平滑参数 $\gamma$ 的作用。在跳过规则和上述额外 EMA 假设下，
 
 $$
 \begin{aligned}
-\sum_{s=t_{\mathrm{last}}}^{t_{\mathrm{last}}+\tau-1}\big[\widetilde P_i^s-\widetilde P_i(\mathcal{N}\mathbf{x}^s)\big]
+\sum_{s=t_{\mathrm{last}}+1}^{t_{\mathrm{last}}+\tau}\big[\widetilde P_i^s-\widetilde P_i(\mathcal{N}\mathbf{x}^s)\big]
 &\le \alpha_i L|\mathcal{D}_i|\lambda\sum_s\hat{\mu}_{\mathrm{CI},i}^s\\
-&\le \alpha_i L|\mathcal{D}_i|\lambda\left[(K-1)\hat{\mu}_{\mathrm{CI},i}^{t_{\mathrm{last}}}+\frac{(K-1)(K-2)}{2}\varepsilon_{\max}\right].
+&\le \alpha_i L|\mathcal{D}_i|\lambda\left[(K-1)\hat{\mu}_{\mathrm{CI},i}^{t_{\mathrm{last}}}+\frac{(K-1)K}{2}\varepsilon_{\max}\right].
 \end{aligned}
 $$
 
 该和式只覆盖上述假想共享计时器下的一个静默段，既不覆盖整个运行过程，也不表示基准门控保证这样的静默段。
 
-**证明。** 将额外假设的逐轮代理惩罚不等式求和，再代入额外 EMA 假设，并利用 $\sum_{j=0}^{\tau-1}j=\tau(\tau-1)/2$ 及 $\tau\le K-1$ 即得。
+**证明。** 将额外假设的逐轮代理惩罚不等式在 $s=t_{\mathrm{last}}+1,\ldots,t_{\mathrm{last}}+\tau$ 上求和，再代入额外 EMA 假设，并利用 $\sum_{j=1}^{\tau}j=\tau(\tau+1)/2$ 及 $\tau\le K-1$ 即得。
 
 **说明。** 式~\eqref{eq:skip_cumulative} 是在上述额外假设下得到的代理惩罚代数界。它不界定 $h_i$ 或 $F$，也不是命题~\ref{prop:skip} 或命题~\ref{prop:failsafe} 单独能够推出的结果。
 
