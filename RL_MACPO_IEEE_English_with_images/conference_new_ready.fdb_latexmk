@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1797497622.0744 "conference_new_ready.tex" "conference_new_ready.pdf" "conference_new_ready" 1797497622.95055 0
+["pdflatex"] 1797587699.04955 "conference_new_ready.tex" "conference_new_ready.pdf" "conference_new_ready" 1797587700.08289 0
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/local/texlive/2025/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/courier/pcrr7t.tfm" 1136768653 960 379cc0019370a9e0208a0a3f949f847a ""
@@ -61,7 +61,6 @@
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb" 1248133631 32716 08e384dc442464e7285e891af9f45947 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb" 1248133631 32626 4f5c1b83753b1dd3a97d1b399a005b4b ""
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb" 1248133631 32442 c975af247b6702f7ca0c299af3616b80 ""
-  "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex7.pfb" 1248133631 30457 bc0868ebece724ed7c3d37e3d9bff7bd ""
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb" 1248133631 34694 ad62b13721ee8eda1dcc8993c8bd7041 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm7.pfb" 1248133631 35309 940e81a5b9e04201a07e8b33a3ae6e64 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb" 1136849748 45758 19968a0990191524e34e1994d4a31cb6 ""
@@ -223,10 +222,11 @@
   "/usr/local/texlive/2025/texmf-var/web2c/pdftex/pdflatex.fmt" 1766052087 3345744 8adf899fcafa05f0ecdc5f357ef29050 ""
   "/usr/local/texlive/2025/texmf.cnf" 1741450484 577 418a7058ec8e006d8704f60ecd22c938 ""
   "IEEEtran.cls" 1773770546 281957 5b2e4fa15b0f7eabb840ebf67df4c0f7 ""
-  "conference_new_ready.aux" 1797497622.84373 64204 d0bc0378ae277c7b20191a0a6552b7df "pdflatex"
-  "conference_new_ready.tex" 1797497617.35374 119807 a9f134d9c7fca38a8338a9a36bef1777 ""
+  "conference_new_ready.aux" 1797587699.97401 65341 b11cb82331d1ab0e649395c786cefe4e "pdflatex"
+  "conference_new_ready.tex" 1797587697.01651 117773 412f6a840c21a1fcc10fae8992622d1a ""
   "conference_new_ready_deferred_floats.tex" 1787968197.19996 3749 60a0cb60cdb73d6d1892abddf5fab5c0 ""
   "conference_new_ready_supplement_scenarios.tex" 1797237281.60886 13533 81d99e929ff9ffdb0a6b6072ba30c27f ""
+  "media/Conflict-gated communication policy per agent i.png" 1797582593.57508 366658 966bbb59c0545e056fda6dd4bd7eb761 ""
   "media/F1_F6_panel.pdf" 1783331692.69918 54553 c29d9d3eae7e81c33015ebbe55966381 ""
   "media/ci_bin_trigger_F1_F6.pdf" 1782898167.3001 16940 ea0053fcf93b9332fb3997dead5dc8db ""
   "media/comm_fitness_pareto_f125.pdf" 1782814901.82107 21052 7ba0814e9d889a2362df9e103b7f0d8a ""
